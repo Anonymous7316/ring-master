@@ -6,6 +6,7 @@ from systems.hooks.utils import (
     validate_priority,
     validate_agent_name,
     format_duration,
+    log_hook_execution,
 )
 from systems.hooks.exceptions import HookValidationError
 
@@ -129,3 +130,45 @@ class TestFormatDuration:
         """Test non-numeric value raises error."""
         with pytest.raises(HookValidationError):
             format_duration("abc hours")
+
+
+class TestLogHookExecution:
+    """Test hook execution logging."""
+    
+    def test_log_hook_execution_pass_with_message(self, caplog):
+        """Test logging pass status with message."""
+        import logging
+        caplog.set_level(logging.INFO)
+        log_hook_execution("validate_package", "pass", "All fields valid")
+        assert "validate_package" in caplog.text
+        assert "PASS" in caplog.text
+        assert "All fields valid" in caplog.text
+        assert "✓" in caplog.text
+    
+    def test_log_hook_execution_fail_with_message(self, caplog):
+        """Test logging fail status with message."""
+        import logging
+        caplog.set_level(logging.INFO)
+        log_hook_execution("check_agent_ready", "fail", "Agent not found")
+        assert "check_agent_ready" in caplog.text
+        assert "FAIL" in caplog.text
+        assert "Agent not found" in caplog.text
+        assert "✗" in caplog.text
+    
+    def test_log_hook_execution_warn_status(self, caplog):
+        """Test logging warn status."""
+        import logging
+        caplog.set_level(logging.INFO)
+        log_hook_execution("audit_context", "warn", "Some issues found")
+        assert "audit_context" in caplog.text
+        assert "WARN" in caplog.text
+        assert "Some issues found" in caplog.text
+        assert "⚠" in caplog.text
+    
+    def test_log_hook_execution_without_message(self, caplog):
+        """Test logging without message."""
+        import logging
+        caplog.set_level(logging.INFO)
+        log_hook_execution("resolve_dependencies", "pass")
+        assert "resolve_dependencies" in caplog.text
+        assert "PASS" in caplog.text

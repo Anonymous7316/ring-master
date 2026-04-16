@@ -1,7 +1,7 @@
 """Utility functions for hook validation and logging."""
 
 import logging
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 
 from systems.hooks.exceptions import HookValidationError
 
@@ -115,13 +115,16 @@ def format_duration(duration: str) -> str:
     return duration
 
 
-def log_hook_execution(hook_name: str, status: str, message: str = None):
+def log_hook_execution(hook_name: str, status: str, message: Optional[str] = None) -> None:
     """Log hook execution result.
     
     Args:
         hook_name: Name of hook
-        status: "pass", "fail", "warn", "error"
-        message: Optional message
+        status: "pass", "fail", "warn", or "error"
+        message: Optional detailed message
+        
+    Returns:
+        None
     """
     symbols = {"pass": "✓", "fail": "✗", "warn": "⚠", "error": "✗"}
     symbol = symbols.get(status, "?")
