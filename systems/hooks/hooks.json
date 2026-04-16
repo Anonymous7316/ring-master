@@ -1,0 +1,57 @@
+{
+  "$schema": "hooks-schema.json",
+  "version": "1.0",
+  "description": "Hook configuration for handoff system lifecycle management",
+  "pre_hooks": {
+    "validate_package": {
+      "enabled": true,
+      "description": "Validates package structure and required fields",
+      "timeout_seconds": 5,
+      "retry_count": 0
+    },
+    "check_agent_ready": {
+      "enabled": true,
+      "description": "Checks if selected agent has required skills",
+      "timeout_seconds": 3,
+      "retry_count": 0
+    },
+    "resolve_dependencies": {
+      "enabled": true,
+      "description": "Resolves and validates task dependencies",
+      "timeout_seconds": 10,
+      "retry_count": 1
+    },
+    "audit_context": {
+      "enabled": true,
+      "description": "Audits task context for clarity and completeness",
+      "timeout_seconds": 5,
+      "retry_count": 0
+    }
+  },
+  "post_hooks": {
+    "verify_success": {
+      "enabled": true,
+      "description": "Verifies task execution success",
+      "timeout_seconds": 5,
+      "retry_count": 0
+    },
+    "capture_results": {
+      "enabled": true,
+      "description": "Captures and logs task results",
+      "timeout_seconds": 10,
+      "retry_count": 1
+    },
+    "handle_failure": {
+      "enabled": true,
+      "description": "Handles task failures and suggests remediation",
+      "timeout_seconds": 5,
+      "retry_count": 0
+    },
+    "propagate_status": {
+      "enabled": true,
+      "description": "Propagates task status to dependent tasks",
+      "timeout_seconds": 10,
+      "retry_count": 1
+    }
+  }
+}
