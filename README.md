@@ -57,6 +57,31 @@ ring-master/
 └── README.md                        # This file
 ```
 
+## 🚀 Installation
+
+### Automated Setup (Recommended)
+
+**macOS / Linux:**
+```bash
+curl -sSL https://raw.githubusercontent.com/dhawalsarin/ring-master/main/install.sh | bash
+```
+
+**Windows (PowerShell):**
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/dhawalsarin/ring-master/main/install.ps1" -OutFile install.ps1
+.\install.ps1
+```
+
+The installer will:
+- ✅ Verify Node.js, Python 3, and Git
+- ✅ Clone/update the repository  
+- ✅ Set up Python virtual environment
+- ✅ Configure VS Code and Claude integrations
+- ✅ Run verification tests (125/125 passing)
+
+For manual installation or troubleshooting, see **[INSTALLATION_GUIDE.md](./INSTALLATION_GUIDE.md)**.
+
 ## 🚀 Quick Start
 
 ### Setup
@@ -206,8 +231,18 @@ Handles quality assurance with skills in:
 
 ## 📚 Documentation
 
+- **Quick Reference**: [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) - Commands and common tasks
+- **Installation Guide**: [INSTALLATION_GUIDE.md](./INSTALLATION_GUIDE.md) - Setup & extension guide
 - **Design Spec**: `docs/superpowers/specs/2026-04-16-comprehensive-hooks-design.md`
 - **Implementation Plan**: `docs/superpowers/plans/2026-04-16-comprehensive-hooks-implementation.md`
+
+### Extending Ring-Master
+
+See [INSTALLATION_GUIDE.md](./INSTALLATION_GUIDE.md#extension-guide) for detailed guides on:
+- **Adding New Skills** - Create reusable capabilities with pre/post hooks
+- **Adding New Agents** - Define autonomous workers for specific domains
+- **Adding MCP Servers** - Integrate external tools and services
+- **Adding Custom Hooks** - Implement validation and verification logic
 
 ## 🎯 Key Features
 
