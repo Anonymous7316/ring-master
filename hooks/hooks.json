@@ -1,0 +1,60 @@
+{
+  "PostToolUse": [
+    {
+      "type": "command",
+      "command": "${CLAUDE_PLUGIN_ROOT}/hooks/quality-gates.sh"
+    }
+  ],
+  "PreTaskHandoff": [
+    {
+      "type": "python",
+      "module": "systems.hooks.pre_hooks",
+      "function": "validate_package",
+      "description": "Validate package structure and required fields"
+    },
+    {
+      "type": "python",
+      "module": "systems.hooks.pre_hooks",
+      "function": "check_agent_ready",
+      "description": "Check if selected agent has required skills"
+    },
+    {
+      "type": "python",
+      "module": "systems.hooks.pre_hooks",
+      "function": "resolve_dependencies",
+      "description": "Resolve and validate task dependencies"
+    },
+    {
+      "type": "python",
+      "module": "systems.hooks.pre_hooks",
+      "function": "audit_context",
+      "description": "Audit task context for clarity and completeness"
+    }
+  ],
+  "PostTaskExecution": [
+    {
+      "type": "python",
+      "module": "systems.hooks.post_hooks",
+      "function": "verify_success",
+      "description": "Verify task execution success"
+    },
+    {
+      "type": "python",
+      "module": "systems.hooks.post_hooks",
+      "function": "capture_results",
+      "description": "Capture and log task results"
+    },
+    {
+      "type": "python",
+      "module": "systems.hooks.post_hooks",
+      "function": "handle_failure",
+      "description": "Handle task failures and suggest remediation"
+    },
+    {
+      "type": "python",
+      "module": "systems.hooks.post_hooks",
+      "function": "propagate_status",
+      "description": "Propagate task status to dependent tasks"
+    }
+  ]
+}
