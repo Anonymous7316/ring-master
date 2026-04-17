@@ -55,8 +55,8 @@ The installer will:
 
 | OS | VS Code Agent Plugins | Claude Config |
 |----|-----------------------|---------------|
-| **macOS** | `~/Library/Application Support/Code/agentPlugins/github.com/dhawalsarin/ring-master` | `~/.claude/config.json` |
-| **Linux** | `~/.config/Code/agentPlugins/github.com/dhawalsarin/ring-master` | `~/.config/claude/config.json` |
+| **macOS** | `~/Library/Application Support/Code/agentPlugins/github.com/Anonymous7316/ring-master` | `~/.claude/config.json` |
+| **Linux** | `~/.config/Code/agentPlugins/github.com/Anonymous7316/ring-master` | `~/.config/claude/config.json` |
 | **Windows** | `%APPDATA%\Code\agentPlugins\github.com\dhawalsarin\ring-master` | `%APPDATA%\Claude\config.json` |
 
 ### Optional but Recommended
@@ -99,7 +99,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/dhawalsarin/ring-maste
 #### macOS / Linux
 ```bash
 # 1. Clone repository
-git clone https://github.com/dhawalsarin/ring-master.git ~/.ring-master/ring-master
+git clone https://github.com/Anonymous7316/ring-master.git ~/.ring-master/ring-master
 cd ~/.ring-master/ring-master
 
 # 2. Create Python environment
@@ -124,7 +124,7 @@ pytest systems/tests/ -v
 #### Windows PowerShell
 ```powershell
 # 1. Clone repository
-git clone https://github.com/dhawalsarin/ring-master.git "$env:USERPROFILE\.ring-master\ring-master"
+git clone https://github.com/Anonymous7316/ring-master.git "$env:USERPROFILE\.ring-master\ring-master"
 cd "$env:USERPROFILE\.ring-master\ring-master"
 
 # 2. Create Python environment
@@ -892,8 +892,8 @@ Remove-Item -Path "$env:APPDATA\Claude\config.json" -Force  # (backup first if n
 ## Getting Help
 
 - **Documentation:** See `README.md` in Ring-Master root directory
-- **Issues:** https://github.com/dhawalsarin/ring-master/issues
-- **Discussions:** https://github.com/dhawalsarin/ring-master/discussions
+- **Issues:** https://github.com/Anonymous7316/ring-master/issues
+- **Discussions:** https://github.com/Anonymous7316/ring-master/discussions
 - **Examples:** Check `skills/` and `agents/` directories for reference implementations
 
 ---

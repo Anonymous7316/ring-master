@@ -60,11 +60,11 @@ EOF
 detect_os() {
     if [[ "$OSTYPE" == "darwin"* ]]; then
         OS="macos"
-        PLUGIN_DIR="$HOME/Library/Application Support/Code/agentPlugins/github.com/dhawalsarin"
+        PLUGIN_DIR="$HOME/Library/Application Support/Code/agentPlugins/github.com/Anonymous7316"
         CLAUDE_CONFIG="$HOME/.claude/config.json"
     elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
         OS="linux"
-        PLUGIN_DIR="$HOME/.config/Code/agentPlugins/github.com/dhawalsarin"
+        PLUGIN_DIR="$HOME/.config/Code/agentPlugins/github.com/Anonymous7316"
         CLAUDE_CONFIG="$HOME/.config/claude/config.json"
     else
         echo -e "${RED}❌ Unsupported OS: $OSTYPE${NC}"
@@ -139,7 +139,7 @@ setup_repository() {
         spinner $! "Updating from repository"
     else
         echo -e "${CYAN}⠋${NC} Cloning repository..."
-        git clone https://github.com/dhawalsarin/ring-master.git "$INSTALL_PATH/ring-master" > /tmp/git_clone.log 2>&1 &
+        git clone https://github.com/Anonymous7316/ring-master.git "$INSTALL_PATH/ring-master" > /tmp/git_clone.log 2>&1 &
         spinner $! "Cloning Ring-Master repository"
     fi
     

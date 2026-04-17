@@ -180,7 +180,7 @@ function Setup-Repository {
         & git pull origin main 2>&1 | Out-Null
     } else {
         Write-Info "Cloning repository..."
-        & git clone https://github.com/dhawalsarin/ring-master.git $repoPath 2>&1 | Out-Null
+        & git clone https://github.com/Anonymous7316/ring-master.git $repoPath 2>&1 | Out-Null
     }
     
     Set-Location $repoPath

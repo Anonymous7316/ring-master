@@ -35,7 +35,7 @@ The `plugin.json` file defines your plugin's metadata and configuration:
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/dhawalsarin/ring-master"
+        "url": "https://github.com/Anonymous7316/ring-master"
     },
     "agents": "${CLAUDE_PLUGIN_ROOT}/agents/",
     "skills": "${CLAUDE_PLUGIN_ROOT}/skills/",
@@ -131,13 +131,13 @@ VS Code automatically resolves `${CLAUDE_PLUGIN_ROOT}` to your plugin's installa
 **macOS:**
 ```
 ${CLAUDE_PLUGIN_ROOT} = 
-  ~/Library/Application Support/Code/agentPlugins/github.com/dhawalsarin/ring-master/
+  ~/Library/Application Support/Code/agentPlugins/github.com/Anonymous7316/ring-master/
 ```
 
 **Linux:**
 ```
 ${CLAUDE_PLUGIN_ROOT} = 
-  ~/.config/Code/agentPlugins/github.com/dhawalsarin/ring-master/
+  ~/.config/Code/agentPlugins/github.com/Anonymous7316/ring-master/
 ```
 
 **Windows:**
@@ -158,7 +158,7 @@ When the plugin is installed by the user, it's copied to their local system. Har
 ```
 Resolves to:
 ```
-~/Library/Application Support/Code/agentPlugins/github.com/dhawalsarin/ring-master/hooks/quality-gates.sh
+~/Library/Application Support/Code/agentPlugins/github.com/Anonymous7316/ring-master/hooks/quality-gates.sh
 ```
 
 **Python Module Import:**
@@ -382,7 +382,7 @@ The installation scripts handle plugin deployment:
 
 **macOS/Linux:**
 ```bash
-ls -la ~/.config/Code/agentPlugins/github.com/dhawalsarin/ring-master/
+ls -la ~/.config/Code/agentPlugins/github.com/Anonymous7316/ring-master/
 
 # Should show:
 # plugin.json
@@ -405,10 +405,10 @@ ls "$env:APPDATA\Code\agentPlugins\github.com\dhawalsarin\ring-master\"
 
 ```bash
 # Check hooks can be accessed
-cat ~/.config/Code/agentPlugins/github.com/dhawalsarin/ring-master/hooks/hooks.json
+cat ~/.config/Code/agentPlugins/github.com/Anonymous7316/ring-master/hooks/hooks.json
 
 # Verify quality-gates script is executable
-ls -la ~/.config/Code/agentPlugins/github.com/dhawalsarin/ring-master/hooks/quality-gates.sh
+ls -la ~/.config/Code/agentPlugins/github.com/Anonymous7316/ring-master/hooks/quality-gates.sh
 # Should show: -rwxr-xr-x (executable)
 ```
 

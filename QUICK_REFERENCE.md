@@ -128,8 +128,8 @@ mkdir -p skills/my-skill
 
 | OS | VS Code Agent Plugins | Claude Config |
 |----|----------------------|---------------|
-| **macOS** | `~/Library/Application Support/Code/agentPlugins/github.com/dhawalsarin/ring-master` | `~/.claude/config.json` |
-| **Linux** | `~/.config/Code/agentPlugins/github.com/dhawalsarin/ring-master` | `~/.config/claude/config.json` |
+| **macOS** | `~/Library/Application Support/Code/agentPlugins/github.com/Anonymous7316/ring-master` | `~/.claude/config.json` |
+| **Linux** | `~/.config/Code/agentPlugins/github.com/Anonymous7316/ring-master` | `~/.config/claude/config.json` |
 | **Windows** | `%APPDATA%\Code\agentPlugins\github.com\dhawalsarin\ring-master` | `%APPDATA%\Claude\config.json` |
 
 ---
@@ -336,12 +336,12 @@ api_key = os.getenv("CLAUDE_API_KEY")
 
 ## Resources
 
-- **Documentation:** https://github.com/dhawalsarin/ring-master#readme
+- **Documentation:** https://github.com/Anonymous7316/ring-master#readme
 - **Installation Guide:** See `INSTALLATION_GUIDE.md`
 - **API Docs:** See docstrings in `systems/handoff/` modules
 - **Examples:** Check test files in `systems/tests/`
-- **Issues:** https://github.com/dhawalsarin/ring-master/issues
-- **Discussions:** https://github.com/dhawalsarin/ring-master/discussions
+- **Issues:** https://github.com/Anonymous7316/ring-master/issues
+- **Discussions:** https://github.com/Anonymous7316/ring-master/discussions
 
 ---
 
