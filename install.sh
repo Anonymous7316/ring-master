@@ -135,15 +135,37 @@ setup_repository() {
     if [ -d "$INSTALL_PATH/ring-master" ]; then
         echo -e "${YELLOW}ℹ️  Updating existing installation...${NC}"
         cd "$INSTALL_PATH/ring-master"
-        git pull origin main > /tmp/git_pull.log 2>&1 &
-        spinner $! "Updating from repository"
+        git fetch origin master > /tmp/git_pull.log 2>&1 &
+        local git_pid=$!
+        spinner $git_pid "Updating from repository"
     else
         echo -e "${CYAN}⠋${NC} Cloning repository..."
         git clone https://github.com/Anonymous7316/ring-master.git "$INSTALL_PATH/ring-master" > /tmp/git_clone.log 2>&1 &
-        spinner $! "Cloning Ring-Master repository"
+        local git_pid=$!
+        spinner $git_pid "Cloning Ring-Master repository"
     fi
     
-    cd "$INSTALL_PATH/ring-master"
+    # Ensure we're in the right directory
+    cd "$INSTALL_PATH/ring-master" || exit 1
+    
+    # Wait for git operations to complete
+    wait 2>/dev/null || true
+    
+    # Verify git repository
+    if ! git rev-parse --git-dir > /dev/null 2>&1; then
+        echo -e "${RED}❌ Git repository not properly initialized${NC}"
+        cat /tmp/git_clone.log 2>/dev/null || cat /tmp/git_pull.log 2>/dev/null
+        exit 1
+    fi
+    
+    # Ensure we're on the master branch (which has the actual code)
+    git checkout master > /tmp/git_checkout.log 2>&1
+    if [ $? -ne 0 ]; then
+        echo -e "${RED}❌ Failed to checkout master branch${NC}"
+        cat /tmp/git_checkout.log 2>/dev/null
+        exit 1
+    fi
+    
     REPO_COMMIT=$(git rev-parse --short HEAD)
     echo -e "${GREEN}✓${NC} Repository ready (${BOLD}${REPO_COMMIT}${NC})"
 }
@@ -159,9 +181,15 @@ setup_python() {
     # Activate venv
     source "$INSTALL_PATH/ring-master/venv/bin/activate"
     
-    # Install dependencies
-    pip install -q -r "$INSTALL_PATH/ring-master/requirements.txt" > /tmp/pip.log 2>&1 &
-    spinner $! "Installing Python dependencies"
+    # Install dependencies (if requirements.txt exists)
+    if [ -f "$INSTALL_PATH/ring-master/requirements.txt" ]; then
+        pip install -q -r "$INSTALL_PATH/ring-master/requirements.txt" > /tmp/pip.log 2>&1 &
+        spinner $! "Installing Python dependencies"
+    else
+        echo -e "${YELLOW}ℹ️  No requirements.txt found, installing minimal dependencies...${NC}"
+        pip install -q pytest pyyaml > /tmp/pip.log 2>&1 &
+        spinner $! "Installing Python dependencies"
+    fi
     
     echo -e "${GREEN}✓${NC} Python environment ready"
 }
@@ -181,12 +209,17 @@ setup_vscode() {
         rm -rf "$PLUGIN_LOCATION"
     fi
     
+    if [ ! -d "$INSTALL_PATH/ring-master" ]; then
+        echo -e "${RED}❌ Source installation not found at: $INSTALL_PATH/ring-master${NC}"
+        exit 1
+    fi
+    
     cp -r "$INSTALL_PATH/ring-master" "$PLUGIN_LOCATION"
     
-    # Set proper permissions on scripts
-    chmod +x "$PLUGIN_LOCATION/hooks/quality-gates.sh"
-    chmod +x "$PLUGIN_LOCATION/install.sh"
-    chmod +x "$PLUGIN_LOCATION/install.ps1"
+    # Set proper permissions on scripts (only if they exist)
+    [ -f "$PLUGIN_LOCATION/hooks/quality-gates.sh" ] && chmod +x "$PLUGIN_LOCATION/hooks/quality-gates.sh"
+    [ -f "$PLUGIN_LOCATION/install.sh" ] && chmod +x "$PLUGIN_LOCATION/install.sh"
+    [ -f "$PLUGIN_LOCATION/install.ps1" ] && chmod +x "$PLUGIN_LOCATION/install.ps1"
     
     echo -e "${GREEN}✓${NC} VS Code plugin installed to: ${BOLD}${PLUGIN_LOCATION}${NC}"
 }

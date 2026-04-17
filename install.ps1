@@ -177,14 +177,33 @@ function Setup-Repository {
     if (Test-Path $repoPath) {
         Write-Info "Updating existing installation..."
         Set-Location $repoPath
-        & git pull origin main 2>&1 | Out-Null
+        & git fetch origin master 2>&1 | Out-Null
     } else {
         Write-Info "Cloning repository..."
         & git clone https://github.com/Anonymous7316/ring-master.git $repoPath 2>&1 | Out-Null
     }
     
     Set-Location $repoPath
-    $commit = & git rev-parse --short HEAD
+    
+    # Ensure we're on the master branch (which has the actual code)
+    & git checkout master 2>&1 | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Write-Error-Custom "Failed to checkout master branch"
+        exit 1
+    }
+    
+    # Verify git repository
+    try {
+        $commit = & git rev-parse --short HEAD 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            Write-Error-Custom "Git repository not properly initialized"
+            exit 1
+        }
+    } catch {
+        Write-Error-Custom "Failed to verify git repository"
+        exit 1
+    }
+    
     Write-Success "Repository ready ($commit)"
     
     return $repoPath
@@ -212,6 +231,10 @@ function Setup-Python {
     if (Test-Path $requirementsFile) {
         & pip install -q -r $requirementsFile 2>&1 | Out-Null
         Write-Success "Python dependencies installed"
+    } else {
+        Write-Info "No requirements.txt found, installing minimal dependencies..."
+        & pip install -q pytest pyyaml 2>&1 | Out-Null
+        Write-Success "Python dependencies installed"
     }
 }
 
@@ -221,6 +244,11 @@ function Setup-VSCode {
     param([string]$RepoPath, [hashtable]$Paths)
     
     Write-Host "`n$($colors.Blue)💻 Setting up VS Code integration$($colors.Reset)`n"
+    
+    if (-not (Test-Path $RepoPath)) {
+        Write-Error-Custom "Source repository not found at: $RepoPath"
+        exit 1
+    }
     
     $pluginDir = $Paths.PluginDir
     New-Item -ItemType Directory -Path $pluginDir -Force | Out-Null
