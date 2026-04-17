@@ -232,6 +232,21 @@ function Setup-VSCode {
     
     # Copy repository to plugin directory
     Copy-Item -Path $RepoPath -Destination $ringMasterPlugin -Recurse -Force
+    
+    # Ensure scripts are executable (PowerShell on Windows)
+    $scripts = @(
+        (Join-Path $ringMasterPlugin "hooks\quality-gates.sh"),
+        (Join-Path $ringMasterPlugin "install.sh"),
+        (Join-Path $ringMasterPlugin "install.ps1")
+    )
+    
+    foreach ($script in $scripts) {
+        if (Test-Path $script) {
+            # Make script executable for WSL/Git Bash if available
+            & icacls $script /grant:r "$env:USERNAME`:F" 2>&1 | Out-Null
+        }
+    }
+    
     Write-Success "VS Code plugin installed to: $($colors.Cyan)$ringMasterPlugin$($colors.Reset)"
 }
 

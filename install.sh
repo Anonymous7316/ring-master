@@ -182,6 +182,12 @@ setup_vscode() {
     fi
     
     cp -r "$INSTALL_PATH/ring-master" "$PLUGIN_LOCATION"
+    
+    # Set proper permissions on scripts
+    chmod +x "$PLUGIN_LOCATION/hooks/quality-gates.sh"
+    chmod +x "$PLUGIN_LOCATION/install.sh"
+    chmod +x "$PLUGIN_LOCATION/install.ps1"
+    
     echo -e "${GREEN}✓${NC} VS Code plugin installed to: ${BOLD}${PLUGIN_LOCATION}${NC}"
 }
 

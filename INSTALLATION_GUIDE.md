@@ -10,6 +10,7 @@ Ring-Master is a production-ready multi-agent orchestration framework designed f
 - [System Requirements](#system-requirements)
 - [Installation](#installation)
 - [Verification](#verification)
+- [Plugin Configuration](#plugin-configuration)
 - [Extension Guide](#extension-guide)
 - [Troubleshooting](#troubleshooting)
 - [Uninstallation](#uninstallation)
@@ -192,6 +193,48 @@ python -c "from systems.handoff.framework import Router; print('✓ Router loade
 # Test agents
 python -c "from systems.handoff.engine import HandoffEngine; print('✓ Engine loaded')"
 ```
+
+---
+
+## Plugin Configuration
+
+Ring-Master is packaged as a VS Code agent plugin with specialized configuration for agents, skills, hooks, and MCP servers.
+
+### Configuration Files
+
+**Key Configuration Files:**
+- **plugin.json** - Plugin manifest with metadata and paths
+- **mcp.json** - MCP server definitions
+- **hooks/hooks.json** - Lifecycle hook configurations
+- **agents/*.agent.md** - Individual agent definitions
+- **skills/*/SKILL.md** - Skill documentation
+
+### Path Resolution
+
+VS Code automatically resolves `${CLAUDE_PLUGIN_ROOT}` to your plugin's installation directory:
+
+```json
+{
+  "agents": "${CLAUDE_PLUGIN_ROOT}/agents/",
+  "skills": "${CLAUDE_PLUGIN_ROOT}/skills/",
+  "hooks": "${CLAUDE_PLUGIN_ROOT}/hooks/hooks.json",
+  "mcpServers": "${CLAUDE_PLUGIN_ROOT}/mcp.json"
+}
+```
+
+This ensures all paths work correctly across different OS and user configurations.
+
+### Documentation
+
+For detailed information on plugin configuration, see **[PLUGIN_CONFIGURATION.md](./PLUGIN_CONFIGURATION.md)**
+
+Topics covered:
+- Plugin structure and configuration files
+- Path resolution with `${CLAUDE_PLUGIN_ROOT}`
+- Agent and skill definitions
+- Hook implementation (Python and command-based)
+- MCP server integration
+- Verification and troubleshooting
 
 ---
 
