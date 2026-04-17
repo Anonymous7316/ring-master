@@ -11,7 +11,7 @@ class TestHookRegistry:
     def test_load_hooks_config(self):
         """Test loading hook configuration."""
         config = {
-            "pre_task_handoff": {
+            "pre_hooks": {
                 "validate_package": {
                     "enabled": True,
                     "type": "python",
@@ -19,7 +19,7 @@ class TestHookRegistry:
                     "function": "validate_package",
                 }
             },
-            "post_task_execution": {
+            "post_hooks": {
                 "verify_success": {
                     "enabled": True,
                     "type": "python",
@@ -35,11 +35,11 @@ class TestHookRegistry:
     def test_get_pre_hooks(self):
         """Test retrieving pre-hooks."""
         config = {
-            "pre_task_handoff": {
+            "pre_hooks": {
                 "validate_package": {"enabled": True},
                 "check_agent_ready": {"enabled": True},
             },
-            "post_task_execution": {},
+            "post_hooks": {},
         }
         registry = HookRegistry(config)
         pre_hooks = registry.get_enabled_pre_hooks()
@@ -48,11 +48,11 @@ class TestHookRegistry:
     def test_disabled_hooks_excluded(self):
         """Test disabled hooks are excluded."""
         config = {
-            "pre_task_handoff": {
+            "pre_hooks": {
                 "validate_package": {"enabled": True},
                 "check_agent_ready": {"enabled": False},
             },
-            "post_task_execution": {},
+            "post_hooks": {},
         }
         registry = HookRegistry(config)
         pre_hooks = registry.get_enabled_pre_hooks()
@@ -62,8 +62,8 @@ class TestHookRegistry:
     def test_get_hook_timeout(self):
         """Test getting hook timeout."""
         config = {
-            "pre_task_handoff": {},
-            "post_task_execution": {},
+            "pre_hooks": {},
+            "post_hooks": {},
             "hook_registry": {"timeout_seconds": 60},
         }
         registry = HookRegistry(config)
@@ -72,8 +72,8 @@ class TestHookRegistry:
     def test_default_timeout(self):
         """Test default timeout value."""
         config = {
-            "pre_task_handoff": {},
-            "post_task_execution": {},
+            "pre_hooks": {},
+            "post_hooks": {},
         }
         registry = HookRegistry(config)
         assert registry.get_hook_timeout() == 30
@@ -85,7 +85,7 @@ class TestHookExecutor:
     def test_run_pre_hooks_all_pass(self):
         """Test running pre-hooks when all pass."""
         config = {
-            "pre_task_handoff": {
+            "pre_hooks": {
                 "validate_package": {
                     "enabled": True,
                     "type": "python",
@@ -93,7 +93,7 @@ class TestHookExecutor:
                     "function": "validate_package",
                 }
             },
-            "post_task_execution": {},
+            "post_hooks": {},
             "hook_registry": {"fail_on_error": True},
         }
         
@@ -122,8 +122,8 @@ class TestHookExecutor:
     def test_run_post_hooks_collects_results(self):
         """Test running post-hooks collects all results."""
         config = {
-            "pre_task_handoff": {},
-            "post_task_execution": {
+            "pre_hooks": {},
+            "post_hooks": {
                 "verify_success": {
                     "enabled": True,
                     "type": "python",

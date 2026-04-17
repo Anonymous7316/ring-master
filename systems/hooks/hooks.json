@@ -5,24 +5,36 @@
   "pre_hooks": {
     "validate_package": {
       "enabled": true,
+      "type": "python",
+      "module": "systems.hooks.pre_hooks",
+      "function": "validate_package",
       "description": "Validates package structure and required fields",
       "timeout_seconds": 5,
       "retry_count": 0
     },
     "check_agent_ready": {
       "enabled": true,
+      "type": "python",
+      "module": "systems.hooks.pre_hooks",
+      "function": "check_agent_ready",
       "description": "Checks if selected agent has required skills",
       "timeout_seconds": 3,
       "retry_count": 0
     },
     "resolve_dependencies": {
       "enabled": true,
+      "type": "python",
+      "module": "systems.hooks.pre_hooks",
+      "function": "resolve_dependencies",
       "description": "Resolves and validates task dependencies",
       "timeout_seconds": 10,
       "retry_count": 1
     },
     "audit_context": {
       "enabled": true,
+      "type": "python",
+      "module": "systems.hooks.pre_hooks",
+      "function": "audit_context",
       "description": "Audits task context for clarity and completeness",
       "timeout_seconds": 5,
       "retry_count": 0
@@ -31,27 +43,43 @@
   "post_hooks": {
     "verify_success": {
       "enabled": true,
+      "type": "python",
+      "module": "systems.hooks.post_hooks",
+      "function": "verify_success",
       "description": "Verifies task execution success",
       "timeout_seconds": 5,
       "retry_count": 0
     },
     "capture_results": {
       "enabled": true,
+      "type": "python",
+      "module": "systems.hooks.post_hooks",
+      "function": "capture_results",
       "description": "Captures and logs task results",
       "timeout_seconds": 10,
       "retry_count": 1
     },
     "handle_failure": {
       "enabled": true,
+      "type": "python",
+      "module": "systems.hooks.post_hooks",
+      "function": "handle_failure",
       "description": "Handles task failures and suggests remediation",
       "timeout_seconds": 5,
       "retry_count": 0
     },
     "propagate_status": {
       "enabled": true,
+      "type": "python",
+      "module": "systems.hooks.post_hooks",
+      "function": "propagate_status",
       "description": "Propagates task status to dependent tasks",
       "timeout_seconds": 10,
       "retry_count": 1
     }
+  },
+  "hook_registry": {
+    "timeout_seconds": 30,
+    "fail_on_error": true
   }
 }

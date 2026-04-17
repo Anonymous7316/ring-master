@@ -18,8 +18,8 @@ class HookRegistry:
             config: Hook configuration dictionary (from hooks.json)
         """
         self.config = config
-        self.pre_hooks = config.get("pre_task_handoff", {})
-        self.post_hooks = config.get("post_task_execution", {})
+        self.pre_hooks = config.get("pre_hooks", {})
+        self.post_hooks = config.get("post_hooks", {})
         self.registry = config.get("hook_registry", {})
     
     def get_enabled_pre_hooks(self) -> Dict[str, Dict]:
@@ -102,6 +102,7 @@ class HookExecutor:
                     hook_config,
                     package=package,
                     target_agent=target_agent,
+                    agent_name=target_agent,
                     tracker=tracker
                 )
                 

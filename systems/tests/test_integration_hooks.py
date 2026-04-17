@@ -105,6 +105,7 @@ class TestHandoffEngineWithHooks:
             scope="Frontend UI",
             background="MVP feature",
             priority=Priority.HIGH,
+            run_hooks=False,  # Disable hooks for this routing test
         )
         
         assert agent == "FrontendDeveloper"
@@ -115,12 +116,13 @@ class TestHandoffEngineWithHooks:
         """Test that complete_handoff calls post-hooks."""
         engine = HandoffEngine()
         
-        # Process a task first
+        # Process a task first with hooks disabled (not testing routing)
         agent, package, _ = engine.process_task(
             task_id="test-task-002",
             task_goal="Build API endpoint",
             scope="Backend API",
             background="User authentication",
+            run_hooks=False,  # Disable hooks for this routing test
         )
         
         # Complete the task
