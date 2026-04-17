@@ -126,11 +126,11 @@ mkdir -p skills/my-skill
 
 ## Installation Paths
 
-| OS | VS Code | Claude |
-|----|---------|--------|
-| **macOS** | `~/Library/Application Support/Code/User/extensions/ring-master` | `~/.claude/config.json` |
-| **Linux** | `~/.vscode/extensions/ring-master` | `~/.config/claude/config.json` |
-| **Windows** | `%APPDATA%\Code\User\extensions\ring-master` | `%APPDATA%\Claude\config.json` |
+| OS | VS Code Agent Plugins | Claude Config |
+|----|----------------------|---------------|
+| **macOS** | `~/Library/Application Support/Code/agentPlugins/github.com/dhawalsarin/ring-master` | `~/.claude/config.json` |
+| **Linux** | `~/.config/Code/agentPlugins/github.com/dhawalsarin/ring-master` | `~/.config/claude/config.json` |
+| **Windows** | `%APPDATA%\Code\agentPlugins\github.com\dhawalsarin\ring-master` | `%APPDATA%\Claude\config.json` |
 
 ---
 

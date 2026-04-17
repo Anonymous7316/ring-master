@@ -52,11 +52,11 @@ The installer will:
 
 ### Installation Paths by OS
 
-| OS | VS Code Extensions | Claude Config |
-|----|--------------------|---------------|
-| **macOS** | `~/Library/Application Support/Code/User/extensions` | `~/.claude/config.json` |
-| **Linux** | `~/.vscode/extensions` | `~/.config/claude/config.json` |
-| **Windows** | `%APPDATA%\Code\User\extensions` | `%APPDATA%\Claude\config.json` |
+| OS | VS Code Agent Plugins | Claude Config |
+|----|-----------------------|---------------|
+| **macOS** | `~/Library/Application Support/Code/agentPlugins/github.com/dhawalsarin/ring-master` | `~/.claude/config.json` |
+| **Linux** | `~/.config/Code/agentPlugins/github.com/dhawalsarin/ring-master` | `~/.config/claude/config.json` |
+| **Windows** | `%APPDATA%\Code\agentPlugins\github.com\dhawalsarin\ring-master` | `%APPDATA%\Claude\config.json` |
 
 ### Optional but Recommended
 - **Docker:** For MCP server execution (v20+)

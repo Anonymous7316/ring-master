@@ -60,11 +60,11 @@ EOF
 detect_os() {
     if [[ "$OSTYPE" == "darwin"* ]]; then
         OS="macos"
-        PLUGIN_DIR="$HOME/Library/Application Support/Code/User/extensions"
+        PLUGIN_DIR="$HOME/Library/Application Support/Code/agentPlugins/github.com/dhawalsarin"
         CLAUDE_CONFIG="$HOME/.claude/config.json"
     elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
         OS="linux"
-        PLUGIN_DIR="$HOME/.vscode/extensions"
+        PLUGIN_DIR="$HOME/.config/Code/agentPlugins/github.com/dhawalsarin"
         CLAUDE_CONFIG="$HOME/.config/claude/config.json"
     else
         echo -e "${RED}❌ Unsupported OS: $OSTYPE${NC}"
@@ -174,15 +174,15 @@ setup_vscode() {
         mkdir -p "$PLUGIN_DIR"
     fi
     
-    # Create symlink for plugin
-    PLUGIN_LINK="$PLUGIN_DIR/ring-master"
-    if [ -L "$PLUGIN_LINK" ]; then
-        echo -e "${YELLOW}ℹ️  Removing existing symlink...${NC}"
-        rm "$PLUGIN_LINK"
+    # Copy repository to plugin directory
+    PLUGIN_LOCATION="$PLUGIN_DIR/ring-master"
+    if [ -d "$PLUGIN_LOCATION" ]; then
+        echo -e "${YELLOW}ℹ️  Removing existing installation...${NC}"
+        rm -rf "$PLUGIN_LOCATION"
     fi
     
-    ln -s "$INSTALL_PATH/ring-master" "$PLUGIN_LINK"
-    echo -e "${GREEN}✓${NC} VS Code plugin linked to: ${BOLD}${PLUGIN_LINK}${NC}"
+    cp -r "$INSTALL_PATH/ring-master" "$PLUGIN_LOCATION"
+    echo -e "${GREEN}✓${NC} VS Code plugin installed to: ${BOLD}${PLUGIN_LOCATION}${NC}"
 }
 
 # Setup Claude

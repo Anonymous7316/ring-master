@@ -91,7 +91,7 @@ function Show-Spinner {
 # ─── Detect OS & Paths ───────────────────────────────────────────────────────
 
 function Get-InstallPaths {
-    $pluginDir = Join-Path $env:APPDATA "Code\User\extensions"
+    $pluginDir = Join-Path $env:APPDATA "Code\agentPlugins\github.com\dhawalsarin"
     $claudeConfig = Join-Path $env:APPDATA "Claude\config.json"
     
     return @{
@@ -225,14 +225,14 @@ function Setup-VSCode {
     $pluginDir = $Paths.PluginDir
     New-Item -ItemType Directory -Path $pluginDir -Force | Out-Null
     
-    $pluginLink = Join-Path $pluginDir "ring-master"
-    if (Test-Path $pluginLink) {
-        Remove-Item -Path $pluginLink -Force -Recurse
+    $ringMasterPlugin = Join-Path $pluginDir "ring-master"
+    if (Test-Path $ringMasterPlugin) {
+        Remove-Item -Path $ringMasterPlugin -Force -Recurse
     }
     
-    # Create junction (equivalent to symlink on Windows)
-    New-Item -ItemType Junction -Path $pluginLink -Target $RepoPath -Force | Out-Null
-    Write-Success "VS Code plugin linked to: $($colors.Cyan)$pluginLink$($colors.Reset)"
+    # Copy repository to plugin directory
+    Copy-Item -Path $RepoPath -Destination $ringMasterPlugin -Recurse -Force
+    Write-Success "VS Code plugin installed to: $($colors.Cyan)$ringMasterPlugin$($colors.Reset)"
 }
 
 # ─── Setup Claude ───────────────────────────────────────────────────────────
